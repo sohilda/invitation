@@ -6,11 +6,11 @@
 <script>
 // 장면마다 사진 3장씩. 파일을 같은 저장소에 올리면 자동으로 표시됩니다.
 const scenes=[
- {title:'기억하나요? ✨',text:'함께 웃고 떠들던\n우리의 소중한 순간들',photos:['photo1.jpg','photo2.jpg','photo3.jpg']},
- {title:'추억 한 장 📷',text:'평범한 하루도\n함께라면 특별했죠',photos:['photo4.jpg','photo5.jpg','photo6.jpg']},
- {title:'반짝이던 시간들 🌟',text:'사진 속 웃음처럼\n또 신나게 놀아봐요!',photos:['photo7.jpg','photo8.jpg','photo9.jpg']},
- {title:'Hayoung’s 31st Birthday 🎂',text:'📅 2027년 1월 23일 (토)\n🕒 오후 3시\n📍 롯데리아\n※ 장소는 변경될 수 있어요',photos:['photo10.jpg','photo11.jpg','photo12.jpg']},
- {title:'꼭 와줄 거죠? 💌',text:'당신과 함께라면\n더 특별한 생일이 될 거예요! 🎉',photos:['photo13.jpg','photo14.jpg','photo15.jpg']}
+ {title:'2026년이 떠나가네요 ✨',text:'당신과 함께 했던\n우리의 소중한 순간들은',photos:['photo1.jpg','photo3.jpg','photo10.jpg']},
+ {title:'우리 기억에 영원하겠죠 📷',text:'당신 덕분에 행복했던\n2026년은 뒤로한 채',photos:['photo7.jpg','photo14.jpg','photo8.jpg']},
+ {title:'반짝이는 2027도 함께 해요 🌟',text:'우리 기깔나게\n또 신나게 놀아봐요!',photos:['photo2.jpg','photo4.jpg','photo15.jpg']},
+ {title:'Hayoung’s 31st Birthday 🎂',text:'📅 2027년 1월 23일 (토)\n🕒 오후 3시\n📍 롯데리아\n※ 장소는 변경될 수 있어요',photos:['photo5.jpg','photo6.jpg','photo11.jpg']},
+ {title:'꼭 와줄 거죠? 💌',text:'당신과 함께라면\n더 특별한 생일이 될 거예요! 🎉',photos:['photo12.jpg']}
 ];
 const scene=document.getElementById('scene'),audio=document.getElementById('music'),sound=document.getElementById('sound');let index=0,timer;
 function showScene(){clearTimeout(timer);scene.replaceChildren();scene.style.animation='none';void scene.offsetWidth;scene.style.animation='';const s=scenes[index];const h=document.createElement('h2');h.textContent=s.title;scene.append(h);const collage=document.createElement('div');collage.className='collage';s.photos.forEach((file,i)=>{const frame=document.createElement('div');frame.className='polaroid';const angle=Math.floor(Math.random()*7)-3;const directions=[[-230,-90],[230,-70],[-100,220],[150,220]];const direction=directions[Math.floor(Math.random()*directions.length)];frame.style.setProperty('--dx',direction[0]+'px');frame.style.setProperty('--dy',direction[1]+'px');frame.style.setProperty('--rot',angle+'deg');frame.style.setProperty('--delay',i*.65+'s');frame.style.setProperty('--z',i+1);const img=document.createElement('img');img.src=file;img.alt='생일 추억 사진 '+(i+1);img.onerror=()=>{const p=document.createElement('div');p.className='placeholder';p.textContent='📷 ✨';img.replaceWith(p)};frame.append(img);collage.append(frame)});scene.append(collage);const p=document.createElement('p');p.textContent=s.text;scene.append(p);if(index<scenes.length-1)timer=setTimeout(()=>{index++;showScene()},8500)}
